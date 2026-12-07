@@ -1,0 +1,12 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width">
+<body style="margin:0;background:#000;color:#fff;font-family:sans-serif">
+<input id="u" placeholder="Link del .mp4" style="width:75%;font-size:24px">
+<button onclick="go()" style="font-size:24px">Reproducir</button>
+<video id="v" controls autoplay playsinline style="width:100%"></video>
+<script>
+function go(){ v.src = u.value; v.play(); }
+// También: player.html?u=LINK
+const p = new URLSearchParams(location.search).get("u");
+if (p) { u.value = p; go(); }
+</script>
